@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dwvlwnjkwyaeg"]
+
+[ext_resource type="Script" uid="uid://6vga8m50yewy" path="res://Mechanics3D/InteractionSystem/Scripts/InteractorRaycast.cs" id="2_v38mm"]
+[ext_resource type="Script" uid="uid://g1lfjvf3e3aw" path="res://Mechanics3D/InteractionSystem/Scripts/StrongBox.cs" id="3_x4sdh"]
+[ext_resource type="Script" uid="uid://7qr86h8ks3ew" path="res://Mechanics3D/InteractionSystem/Scripts/MagicPedestal.cs" id="4_alukv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jhg2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sc8a8"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_q8wys"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_85paw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7uf5p"]
+
+[node name="InteractionSystem" type="Node3D" unique_id=937456443]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=190704662 node_paths=PackedStringArray("_raycast")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8691833, 0)
+script = ExtResource("2_v38mm")
+_raycast = NodePath("RayCast3D")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=887158588]
+target_position = Vector3(0, -1, -3)
+
+[node name="StrongBox" type="StaticBody3D" parent="." unique_id=789816136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04073572, 0.24640036, -1.9254975)
+script = ExtResource("3_x4sdh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StrongBox" unique_id=1845808231]
+mesh = SubResource("BoxMesh_jhg2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StrongBox" unique_id=317779206]
+shape = SubResource("BoxShape3D_sc8a8")
+
+[node name="MagicPedestal" type="StaticBody3D" parent="." unique_id=2138062697 node_paths=PackedStringArray("_meshVisual")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5859156, 0.3036412, -1.5305884)
+script = ExtResource("4_alukv")
+_meshVisual = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MagicPedestal" unique_id=155696358]
+mesh = SubResource("SphereMesh_q8wys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MagicPedestal" unique_id=280544004]
+shape = SubResource("SphereShape3D_85paw")
+
+[node name="MagicPedestal2" type="StaticBody3D" parent="." unique_id=1491946156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.392723, 0.3036412, -1.5305884)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MagicPedestal2" unique_id=514654658]
+mesh = SubResource("CapsuleMesh_7uf5p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MagicPedestal2" unique_id=1154059599]
+shape = SubResource("SphereShape3D_85paw")
